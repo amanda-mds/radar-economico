@@ -29,9 +29,16 @@ def dividir_periodo(data_inicial: date, data_final: date, anos: int = 10) -> lis
     return blocos
 
 
+def buscar_serie_completa(codigo: int, data_inicial: date, data_final: date) -> list[dict]:
+    dados = []
+    for inicio, fim in dividir_periodo(data_inicial, data_final):
+        dados.extend(buscar_serie(codigo, inicio.strftime("%d/%m/%Y"), fim.strftime("%d/%m/%Y")))
+    return dados
+
+
 if __name__ == "__main__":
     selic = buscar_serie(432, "01/11/2026", "07/12/2026")
     print(f"{len(selic)} registros. Último: {selic[-1]}")
 
-    for bloco in dividir_periodo(date(2000, 1, 1), date(2026, 12, 9)):
-        print(bloco)
+    dolar = buscar_serie_completa(1, date(2000, 1, 1), date(2026, 12, 9))
+    print(f"{len(dolar)} registros. Primeiro: {dolar[0]} Último: {dolar[-1]}")
