@@ -35,6 +35,15 @@ def salvar(conexao: psycopg.Connection, df: pd.DataFrame) -> None:
         )
 
 
+def ler_indicadores(conexao: psycopg.Connection) -> pd.DataFrame:
+    linhas = conexao.execute(
+        "SELECT data, indicador, valor FROM indicadores ORDER BY indicador, data"
+    ).fetchall()
+    df = pd.DataFrame(linhas, columns=["data", "indicador", "valor"])
+    df["valor"] = df["valor"].astype(float)
+    return df
+
+
 if __name__ == "__main__":
     with conectar() as conexao:
         criar_tabela(conexao)
