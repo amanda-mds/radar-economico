@@ -1,6 +1,7 @@
 from datetime import date
 
-from banco import conectar, criar_tabela, salvar
+from banco import conectar, criar_tabela, ler_indicadores, salvar
+from relatorio import gerar_excel
 from tratar_dados import buscar_todos, tratar_tipos, validar
 
 
@@ -10,7 +11,9 @@ def executar(data_inicial: date, data_final: date) -> None:
     with conectar() as conexao:
         criar_tabela(conexao)
         salvar(conexao, df)
-    print(f"{len(df)} registros salvos")
+        historico = ler_indicadores(conexao)
+    caminho = gerar_excel(historico)
+    print(f"{len(df)} registros salvos. Relatório: {caminho}")
 
 
 if __name__ == "__main__":
