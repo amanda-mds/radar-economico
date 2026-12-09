@@ -227,3 +227,5 @@ __marimo__/
 __pycache__/
 .pytest_cache/
 .venv/
+
+.env
