@@ -1,10 +1,13 @@
 """Busca uma série de indicador econômico na API SGS do Banco Central."""
 
-import requests
-
+import time
 from datetime import date, timedelta
 
+import requests
+
 URL_SGS = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
+
+TENTATIVAS = 3
 
 
 def buscar_serie(codigo: int, data_inicial: str, data_final: str) -> list[dict]:
@@ -13,9 +16,15 @@ def buscar_serie(codigo: int, data_inicial: str, data_final: str) -> list[dict]:
         "dataInicial": data_inicial,
         "dataFinal": data_final,
     }
-    resposta = requests.get(URL_SGS.format(codigo=codigo), params=parametros, timeout=30)
-    resposta.raise_for_status()
-    return resposta.json()
+    for tentativa in range(1, TENTATIVAS + 1):
+        try:
+            resposta = requests.get(URL_SGS.format(codigo=codigo), params=parametros, timeout=30)
+            resposta.raise_for_status()
+            return resposta.json()
+        except requests.RequestException:
+            if tentativa == TENTATIVAS:
+                raise
+            time.sleep(5 * tentativa)
 
 
 def dividir_periodo(data_inicial: date, data_final: date, anos: int = 10) -> list[tuple[date, date]]:
