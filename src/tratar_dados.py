@@ -1,10 +1,9 @@
 from datetime import date
 
 import pandas as pd
-from config import FAIXAS_VALIDAS, INDICADORES
 
 from buscar_indicador import buscar_serie_completa
-from config import INDICADORES
+from config import FAIXAS_VALIDAS, INDICADORES
 
 
 def buscar_todos(data_inicial: date, data_final: date) -> pd.DataFrame:
