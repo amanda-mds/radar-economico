@@ -1,9 +1,13 @@
-from datetime import date
+import argparse
+from datetime import date, timedelta
 
 from banco import conectar, criar_tabela, ler_indicadores, salvar
 from notificacao import enviar_telegram, montar_mensagem
 from relatorio import gerar_excel, montar_resumo
 from tratar_dados import buscar_todos, tratar_tipos, validar
+
+
+DIAS_ATUALIZACAO = 30
 
 
 def executar(data_inicial: date, data_final: date) -> None:
@@ -19,4 +23,12 @@ def executar(data_inicial: date, data_final: date) -> None:
 
 
 if __name__ == "__main__":
-    executar(date(2000, 1, 1), date.today())
+    parser = argparse.ArgumentParser(description="Atualiza os indicadores econômicos")
+    parser.add_argument(
+        "--desde",
+        type=date.fromisoformat,
+        default=date.today() - timedelta(days=DIAS_ATUALIZACAO),
+        help="data inicial no formato AAAA-MM-DD",
+    )
+    args = parser.parse_args()
+    executar(args.desde, date.today())
