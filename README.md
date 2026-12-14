@@ -16,6 +16,25 @@ flowchart LR
     G[GitHub Actions<br>dias úteis 19h] -.agenda.-> B
 ```
 
+## Tecnologias
+
+- **Python 3.14**: requests, pandas, psycopg, openpyxl, python-dotenv
+- **PostgreSQL** (Neon na nuvem)
+- **pytest** para testes
+- **GitHub Actions** para agendamento
+- **Power BI** com medidas em DAX
+- **Telegram Bot API**
+
+## Destaques técnicos
+
+- **Séries longas:** a API do Banco Central limita consultas a 10 anos, então o período é dividido em blocos automaticamente.
+- **Resiliência:** retry com backoff quando a API falha.
+- **Validação de dados:** checagem de nulos, duplicatas e faixas de valores antes de salvar.
+- **Carga idempotente:** upsert (`ON CONFLICT`), então rodar duas vezes não duplica dados.
+- **Carga incremental:** por padrão busca só os últimos 30 dias, e `--desde` faz a carga completa.
+- **Segurança:** credenciais em `.env` e GitHub Secrets, nunca no código.
+- **CI:** os testes rodam antes de cada execução, e o robô não roda se algum falhar.
+
 ## Como rodar
 
 ```bash
